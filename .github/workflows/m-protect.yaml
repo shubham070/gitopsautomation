@@ -6,17 +6,20 @@ on:
       - main
   workflow_dispatch: null
 permissions:
-  contents: write
+  {}
 jobs:
   protect-main:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
       - name: Protect Main Branch
         env:
-          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          GH_TOKEN: "${{ secrets.BRANCH_PROTECTION_TOKEN }}"
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Set the BRANCH_PROTECTION_TOKEN repository secret to an admin-authorized token with Administration: write access."
+            exit 1
+          fi
+
           gh api \
             --method PUT \
             repos/${{ github.repository }}/branches/main/protection \
