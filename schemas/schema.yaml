@@ -1,0 +1,29 @@
+nodes:
+  Company:
+    properties:
+      name:
+        type: String
+        unique: true
+  Customer:
+    properties:
+      id: 
+        type: String
+        unique: true
+      name:
+        type: String
+  Product:
+    properties:
+      sku:
+        type: String
+        unique: true
+      title:
+        type: String
+
+
+relationships:
+  PRODUCES:
+    from: Company
+    to: Product
+  SOLD_TO:
+    from: Product
+    to: Customer
