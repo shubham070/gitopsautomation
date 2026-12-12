@@ -1,1 +1,1 @@
-gitops automation deploy a graph db 
+gitopss automation deploy a graph db 
