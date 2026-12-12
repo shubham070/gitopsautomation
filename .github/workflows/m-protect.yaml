@@ -15,8 +15,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Protect Main Branch
         env:
-          GH_TOKEN: {{ secrets.GITHUB_TOKEN }}
-        run: |
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          run: |
           gh api \
             --method PUT \
             repos/${{ github.repository }}/branches/main/protection \
