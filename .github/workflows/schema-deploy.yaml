@@ -21,7 +21,7 @@ jobs:
           pip install -r requirements.txt
       - name: Run Schema Deployment
         env:
-          NEO4J_URI: null
-          NEO4J_USER: null
-          NEO4J_PASSWORD: null
-        run: pyhton src/deploy.py
+          NEO4J_URI: ${{secrets.NEO4J_URI}}
+          NEO4J_USER:  ${{secrets.NEO4J_USER}}
+          NEO4J_PASSWORD:  ${{secrets.NEO4J_PASSWORD}}
+        run: python src/deploy.py
