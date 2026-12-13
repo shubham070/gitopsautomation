@@ -26,7 +26,7 @@ def get_driver():
 
     ssl_context = ssl.create_default_context(cafile=certifi.where())
     driver = GraphDatabase.driver(
-    "neo4j://4101dc89.databases.neo4j.io",
+    uri,
     auth=(user, passwd),
     ssl_context=ssl_context,
     )
